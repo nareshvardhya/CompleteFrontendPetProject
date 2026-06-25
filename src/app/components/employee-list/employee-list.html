@@ -1,64 +1,75 @@
-<!-- <h1>employee-list works!</h1> -->
-<h2>Employee-List</h2>
-<!-- <ul>
-    
-@for(emp of employees; track emp.id){
 
-  <li>Name: {{emp.Name}}</li>
+<!-- <div class="container"> -->
+<div class="px-12">
+  
+<h1 class="text-4xl text-black-700 font-bold text-center pt-8">Employee List</h1>
 
-}
-</ul> -->     
+<div class="flex justify-end mb-3">
+  <button class="bg-blue-500 text-white px-6 py-2 rounded-md cursor-pointer hover:bg-blue-600" routerLink="/add">
+    Add
+     <i class="bi bi-plus-circle mr-1"></i>
+     
+  </button>
+</div>
 
-<button routerLink="/add">
-  Add Employee
-</button>
-<hr>    
- 
-<table border="1" width="100%" cellpadding="10">
+<table class="employee-table" > 
+  
 
   <thead>
-
-    <tr> 
-      <th>ID</th>
+    <tr>
+      <!-- <th>ID</th> --> 
+       <th>S.No</th>
       <th>Name</th>
       <th>Email</th>
       <th>Phone</th>
+      <th>Gender</th>
       <th>DOB</th>
       <th>Age</th>
-    </tr>   
- 
-  </thead>   
- 
-  <tbody>   
- 
-    <!-- @for(emp of employees; track emp.id){ } -->
+      <th>Actions</th>  
+    </tr>
+  </thead>
 
-      <tr *ngFor="let emp of employees">    
- 
-        <td>{{emp.id}}</td>  
-        <td>{{emp.Name}}</td>
-        <td>{{emp.Email}}</td>
-        <td>{{emp.Phone}}</td> 
-        <td>{{emp.DOB}}</td> 
-        <td>{{emp.Age}}</td>
+  <tbody>
+    <!-- <tr *ngFor="let emp of employees()"> -->
+      <!-- <td>{{emp.id}}</td> -->
+       <tr *ngFor="let emp of employees(); let i = index">
+       <td>{{ i + 1 }}</td>
+      <td>{{emp.Name}}</td>
+      <td>{{emp.Email}}</td>
+      <td>{{emp.Phone}}</td> 
+      <td>{{emp.Gender}}</td>
+      <td>{{emp.DOB}}</td>
+      <td>{{emp.Age}}</td>
 
-        <td>         
-    
-          <button [routerLink]="['/edit',emp.id]">
-            Edit
-          </button>
+      <td class="text-center">
+        <button class="bg-orange-400 text-white px-3 py-1 rounded cursor-pointer mr-2" [routerLink]="['/edit',emp.id]">
+         
+          Edit
+          <i class="bi bi-pencil-square mr-1"></i>
+        </button>
 
-          <button (click)="deleteEmployee(emp.id)">
-            Delete
-          </button>
+        <button class="bg-red-500 text-white px-3 py-1 rounded cursor-pointer" (click)="deleteEmployee(emp.id)">
+            
+          Delete
+          <i class="bi bi-trash mr-1"></i>
+        </button>
+       
+        
+      </td>
 
-        </td>
-
-      </tr>
-
-    
 
 
+    </tr>
   </tbody>
 
 </table>
+</div>
+
+@if(showDeletePopup){
+
+  <app-delete-popup
+    (confirm)="confirmDelete()"
+    (cancel)="cancelDelete()">
+  </app-delete-popup>
+
+}

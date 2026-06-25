@@ -1,0 +1,88 @@
+/* Page */
+
+
+ * {
+  font-family: 'Segoe UI';
+}
+/* .container {
+  padding-left: 50px;
+  padding-right: 50px;
+} */
+/* .heading{
+  margin-bottom: 15px;
+  font-size: 40px;
+  color: #333;
+  text-align: center;
+} */
+
+/* 
+.header-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+} */
+
+/* .add-btn {
+  background-color: #4472c4;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-btn:hover {
+  opacity: 0.9;
+} */
+
+ 
+.employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+
+.employee-table th {
+  background-color: #4472c4;
+  color: white;
+  padding: 6px;
+  text-align: left;
+}
+
+.employee-table td {
+  padding: 6px;
+  border: 1px solid #dcdcdc;
+}
+
+.employee-table tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.employee-table tbody tr:hover {
+  background-color: #e8eefc;
+}
+/* 
+.edit-btn {
+  background-color: orange;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  margin-right: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+} */
+
+/* .delete-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+} */
+/* .action-buttons{
+   text-align: center;
+
+} */

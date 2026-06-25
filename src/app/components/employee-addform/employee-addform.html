@@ -1,0 +1,161 @@
+<!-- <p>employee-addform works!</p> -->
+<!-- <p>employee-form works!</p> -->
+
+<div class="flex justify-center items-center min-h-screen">
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()"  class="w-[450px] p-5 border-[10px] border-green-700 rounded-lg shadow-md bg-white">
+    <h1 class="text-2xl font-bold text-center mb-6">Add New Employee</h1>
+
+    <br>
+    <label for="name">Name</label>
+    <br>
+    <input id="name" type="text" placeholder="Enter Name" formControlName="name" maxlength="25" >
+
+
+    @if (employeeForm.get('name')?.errors?.['required'] &&
+    employeeForm.get('name')?.touched) {
+
+    <small class="error-message">
+      Name is required
+    </small>
+
+    }
+    @else if (employeeForm.get('name')?.errors?.['minlength']) {
+
+    <small class="error-message">
+      Minimum 3 characters required
+    </small>
+
+    }
+    @else if (employeeForm.get('name')?.errors?.['pattern']) {
+
+    <small class="error-message">
+      Only letters are allowed
+    </small>
+
+    }
+    @else if (employeeForm.get('name')?.errors?.['maxlength']) {
+
+    <small class="error-message">
+      Name should not exceed 25 characters
+    </small>
+
+    }
+    <br><br>
+
+
+    <label for="email">Email Address</label>
+    <br>
+
+    <input id="email" type="email" placeholder="Enter Email" formControlName="email">
+
+    @if (employeeForm.get('email')?.errors?.['required'] &&
+    employeeForm.get('email')?.touched) {
+
+    <small class="error-message">
+      Email is required
+    </small>
+
+    }
+    @else if (employeeForm.get('email')?.errors?.['email']) {
+
+    <small class="error-message">
+      Enter a valid email address
+    </small>
+
+    }
+
+    <br><br>
+
+
+    <label for="phoneNumber">Phone Number</label>
+    <br>
+
+    <input id="phoneNumber" type="text" placeholder="Enter Phone" formControlName="phone"
+      (keypress)="allowOnlyNumbers($event)" maxlength="10">
+
+    @if (employeeForm.get('phone')?.errors?.['required'] &&
+    employeeForm.get('phone')?.touched) {
+
+    <small class="error-message">
+      Phone Number is required
+    </small>
+
+    }
+    @else if (employeeForm.get('phone')?.errors?.['pattern']) {
+
+    <small class="error-message">
+      Phone number must be exactly 10 digits
+    </small>
+
+    }
+
+    <br><br>
+
+
+
+
+
+    <label>Gender</label>
+    <br>
+
+    <input type="radio" id="male" value="Male" formControlName="gender">
+    <label for="male">Male</label>
+
+    <input type="radio" id="female" value="Female" formControlName="gender" style="margin-left:30px;">
+    <label for="female">Female</label>
+
+    @if (employeeForm.get('gender')?.errors?.['required'] &&
+    employeeForm.get('gender')?.touched) {
+
+    <small class="error-message">
+      Gender is required
+    </small>
+
+    }
+
+    <br><br>
+
+
+
+    <label for="dob">Date of Birth</label>
+    <br>
+
+    <input id="dob" type="date" formControlName="dob">
+
+    @if (employeeForm.get('dob')?.errors?.['required'] &&
+    employeeForm.get('dob')?.touched) {
+
+    <small class="error-message">
+      DOB is required
+    </small>
+
+    }
+    @else if (employeeForm.get('dob')?.errors?.['futureDate']) {
+
+    <small class="error-message">
+      Future date not allowed
+    </small>
+
+    }
+    @else if (employeeForm.get('dob')?.errors?.['minAge']) {
+
+    <small class="error-message">
+      Employee must be 21 years old
+    </small>
+
+    }
+    @else if (employeeForm.get('dob')?.errors?.['maxAge']) {
+
+    <small class="error-message">
+      Employee should not be older than 60 years
+    </small>
+
+    }
+
+    <br><br>
+
+    <button type="submit" [disabled]="employeeForm.invalid"  class="bg-blue-600 text-white px-5 py-2 rounded cursor-pointer disabled:bg-gray-500 disabled:cursor-not-allowed">Save Employee</button>
+
+  </form>
+</div> 

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EmployeeForm } from './employee-form';
+import { EmployeeEditform } from './employee-editform';
 
-describe('EmployeeForm', () => {
-  let component: EmployeeForm;
-  let fixture: ComponentFixture<EmployeeForm>;
+describe('EmployeeEditform', () => {
+  let component: EmployeeEditform;
+  let fixture: ComponentFixture<EmployeeEditform>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EmployeeForm],
+      imports: [EmployeeEditform],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EmployeeForm);
+    fixture = TestBed.createComponent(EmployeeEditform);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

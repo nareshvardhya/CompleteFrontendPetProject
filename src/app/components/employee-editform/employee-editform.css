@@ -1,0 +1,45 @@
+* {
+  font-family: 'Segoe UI';
+}
+
+/* .form-container {
+  display: flex; 
+  justify-content: center;
+  align-items: center;     
+  min-height: 100vh;  
+
+} */
+
+/* form {
+  width: 450px;
+  padding: 20px;
+  border: 10px solid green;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: white;
+} */
+
+/* .heading{
+    font-size: 25px;
+} */
+.error-message {
+  color: red;
+  margin-left: 8px;
+}
+/* button {
+  background-color: #007bff; 
+  color: white;             
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+ button:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+} */
+input {
+  border: 1px solid black;
+  padding: 4px;
+}
